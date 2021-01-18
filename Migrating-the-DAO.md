@@ -40,3 +40,4 @@ dotnet new console --name dummy
 
 You should now see your EntityFrameworkCore context + entities. Copy these into your standard project and fix the namespaces.
 
+- Delete the dummy project
