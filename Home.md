@@ -1,3 +1,3 @@
 Welcome to the workshop-porting wiki!
 
-See [[Migrating the DAO|Migrating the DAO]] for Step 1.
+See [[Moving to EFCore|Moving to EFCore]] for Step 1.
