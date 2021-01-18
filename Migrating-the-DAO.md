@@ -132,3 +132,6 @@ you need to add this to your web.config:
 - It should load this time! 
 
 This is cool. You now have your full-framework application using the DotNetStandard Db project! This project can be referenced by the DotNetCore project. You are 5% of the way there!
+
+=== Moving the rest of the DB logic into the DB project
+
