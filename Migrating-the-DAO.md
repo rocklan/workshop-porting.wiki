@@ -103,8 +103,8 @@ add a **using System.Data.Entity;** line at the top, and modify the PostSearch()
                                 (category == null || x.PostType.PostTypeName == category))
                     .OrderByDescending(x => x.PostDate)
                     .Take(limit)
-                    .ToList().
-                    Select(x => MapPost(x))
+                    .ToList()
+                    .Select(x => MapPost(x))
                     .ToList();
             }
         }
@@ -131,7 +131,10 @@ you need to add this to your web.config:
 
 - It should load this time! 
 
-This is cool. You now have your full-framework application using the DotNetStandard Db project! This project can be referenced by the DotNetCore project. You are 5% of the way there!
+This is cool. You now have your full-framework application using the DotNetStandard Db project! This project can be referenced by the DotNetCore project. 
 
-## Moving the rest of the DB logic into the DB project
+Notice that we didn't have to modify any code outside of our **PostDAO** class. This is a very powerful technique that can be used to very slowly and incrementally move our code to dotnet core instead of having to re-write larger sections. 
+
+We are 10% of the way there!
+
 
