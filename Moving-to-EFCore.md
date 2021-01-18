@@ -1,4 +1,11 @@
+In part one of this workshop, we are going to create a new dot net standard project and start using Entity Framework Core. We are doing this so that in the future when we create the new asp.net core web application we can reference this project, instead of having to convert all of our application code to dotnet core in one go.
+
+Start by opening up the `workshop-porting` repository and opening the `master` branch.
+
+
 ### Creating the EntityFrameworkCore project
+
+
 
 - create the new Dot Net Standard Project, name it LachlanBarclayNetDb:
 
