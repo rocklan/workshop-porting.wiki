@@ -1,3 +1,5 @@
+Table of Contents
+
 1. [[Moving to EFCore|Moving to EFCore]].
 2. [[Using the EFCore entities|Using the EFCore entities]].
 3. [[Moving the DAOs|Moving the DAOs]].
