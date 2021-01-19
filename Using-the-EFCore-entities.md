@@ -88,7 +88,7 @@ Could not load file or assembly 'System.Configuration.ConfigurationManager, Vers
 
 You'll need to add the `System.Configuration.ConfigurationManager` nuget package to the **full-framework** project. Do this and run it again and it should work.
 
-
+This is great progress and demonstrates how to start using your new dotnet standard entity classes . Let's move onto step 3 and move all of our DAO logic into the standard project.
 
 
 
