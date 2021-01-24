@@ -6,6 +6,7 @@ To get started you'll need the following:
 * Dotnet Core SDK 3.1
 * Dotnet Framework SDK 4.7.2
 * Visual Studio Professional
+* IIS
 
 Then clone this repository and compile. Run the DB scripts which are located here:
 
