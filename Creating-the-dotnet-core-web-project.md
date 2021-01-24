@@ -48,8 +48,8 @@ Open the **SitemapController.cs** file and have a look. As you can see, this con
 
 ## Moving the Controller
 
-Copy the SitemapController.cs class into the core project
-Copy the View/Sitemap/index.cshtml file into the core project
+* Copy the **SitemapController.cs** class into the core project
+* Copy the **View/Sitemap/index.cshtml** file into the core project
 
 Run the project and visit the Url:
 
@@ -89,3 +89,23 @@ Then open your **web.config** file and add the following section:
   </handlers>
 ```
 
+This will redirect all requests to the framework application to the core application. You can now open this URL:
+
+Compile and run the project and visit the Url:
+
+[http://localhost/lachlanbarclaynet/sitemap.xml](http://localhost/lachlanbarclaynet/sitemap.xml)
+
+And behind the scenes it will be executing the core project! Don't believe me? Go ahead and delete the controller and view from the *Framework* project:
+
+* Delete the **SitemapController.cs** class from the framework project
+* Delete the **View/Sitemap** folder from the framework project
+
+And try the URL again. It should continue to work.
+
+Now make a minor change to the core project, perhaps add this line:
+
+```
+ViewModel.Urls.Add(new SitemapUrl { Url = "testing" });
+```
+
+and re-run it, and you should see the extra URL appearing in the sitemap.xml.
