@@ -6,7 +6,7 @@ You can see that the PostDAO class has been fixed up to only reference the new e
 
 You should get an error on the `Include` lines:
 
-```
+```c#
     return context
         .Post
         .Include(x => x.PostComment)
@@ -14,7 +14,7 @@ You should get an error on the `Include` lines:
 
 if you move your cursor over to that line and click the lightbulb icon (or hit control and period), it will prompt you to insert the following line:
 
-```
+```c#
 using Microsoft.EntityFrameworkCore;
 ```
 
@@ -22,7 +22,7 @@ This is because the `Include` method is an extension method inside the `Microsof
 
 Compile the code and run your app - everything should continue to work as normal.
 
-## Delete delete delete!
+## Removing the old framework code
 
 The only thing that's more fun than writing new code is deleting old code. We can now delete a bunch of files from our full-framework project:
 
@@ -34,7 +34,7 @@ The only thing that's more fun than writing new code is deleting old code. We ca
 
 You'll need to fix up your LbNet context class to just the following:
 
-```
+```c#
 public partial class LbNet : DbContext
 {
     public LbNet(): base("name=LbNet")
@@ -67,13 +67,13 @@ If you search for "KeyDerivation" in nuget, or if you google "KeyDerivation dotn
 
 Confusing, the `Microsoft.AspNetCore.Cryptography.KeyDerivation` package targets **dotnet standard**! Even though it's in the Microsoft.AspNetCore namespace! Add the package, open up Hasher.cs and change the using statement to this:
 
-```
+```c#
 using Microsoft.AspNetCore.Cryptography.KeyDerivation;
 ```
 
 The Hasher class should now be ok. But what about `Base32Encoder` and `Totp`? Totp needs a nuget package named Otp.NET. Install that. The API has slightly changed in the dotnet standard version, you'll need to change it to this:
 
-```
+```c#
 Base32Encoding.ToBytes(actualQrCode)
 ```
 
@@ -85,7 +85,7 @@ However that was quite a tricky task. As you can see it's very easy to get lost 
 
 A better approach would have been to move the Hasher class first. Fixed that one, got it to compile and run, and then moved the UserDAO class. You can see that identifying the lower dependencies is what it's all about. 
 
-### More deletion
+### Removing the old nuget packages 
 
 If your application runs ok, we can now go ahead and delete the UserDAO, and fully delete the LbNet.cs context class! 
 
@@ -102,7 +102,7 @@ Awesome!
 At some stage you might see the following warning:
 
 ```
- warning MSB3277: Found conflicts between different versions of "Microsoft.AspNetCore.Cryptography.KeyDerivation" that could not be resolved.
+warning MSB3277: Found conflicts between different versions of "Microsoft.AspNetCore.Cryptography.KeyDerivation" that could not be resolved.
 ```
 
 This is where the "NuGet Consolidate" can come in handy. Right click on the **Solution** and click "Manage NuGet Packages for Solution", and click on the "Consolidate". It should show you which versions you have installed on which projects. You need to pick one so that dotnet knows which version to run. Update the LachlanBarclayNet project to use the same version as the LachlanBarclayNetDb project, hit "install", recompile, and the problem has gone away.
