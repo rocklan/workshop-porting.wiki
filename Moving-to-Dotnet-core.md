@@ -26,7 +26,7 @@ Now compile and run and make sure you get the default splash page.
 
 We wish to run this application inside IIS, so let's edit the **properties\launchSettings.json** file and add the following items:
 
-```
+```xml
 "iisSettings": {
   ...
   "iis": {
@@ -148,7 +148,7 @@ We are going to setup a reverse proxy so that requests to the **Sitemap.xml** UR
  
 Then open your **web.config** file in the framework project and add the following section:
 
-```
+```xml
   <system.webServer>
     ...
     <rewrite>
@@ -172,11 +172,11 @@ And behind the scenes it will be executing the core project! Don't believe me? G
 * Delete `SitemapController.cs` class from the framework project
 * Delete ``View/Sitemap`` folder from the framework project
 
-And try the URL again. It should continue to work.
+And try the URL again. It should continue to work :)
 
 Now make a minor change to the core project, perhaps add this line:
 
-```
+```c#
 ViewModel.Urls.Add(new SitemapUrl { Url = "testing" });
 ```
 
