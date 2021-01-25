@@ -6,7 +6,7 @@ Open up the `db` branch and let's start changing our code to use the new entitie
 
 Open the PostDAO.cs file and change the PostSearch to the following:
 
-```
+```c#
 public List<LachlanBarclayNet.DAO.Standard.Post> PostSearch(DateTime searchFromDate, string category, int limit)
 {
     using (lachlanbarclaynet2Context context = new lachlanbarclaynet2Context(
@@ -42,7 +42,7 @@ So go ahead and make those changes and re-compile and run the application. Every
 
 Let's keep going and change the **GetAllLivePosts()** function to return the **LachlanBarclayNet.DAO.Standard.Post** object:
 
-```
+```c#
 public List<LachlanBarclayNet.DAO.Standard.Post> GetAllLivePosts()
 {
     using (lachlanbarclaynet2Context context = new lachlanbarclaynet2Context(
@@ -59,7 +59,7 @@ public List<LachlanBarclayNet.DAO.Standard.Post> GetAllLivePosts()
 
 and update the `IPostDAO` interface too. Hit compile and let's see what happens. You'll probably get an error here:
 
-```
+```c#
    SitemapIndexViewModel ViewModel = new SitemapIndexViewModel
    {
        Urls = posts.Select(x => new SitemapUrl { Url = x.FullUrl }).ToList()
@@ -78,7 +78,7 @@ Here's where the rubber hits the road. Fortunately in dotnet standard, there hav
 
 Let's run the application, and open the sitemap.xml page:
 
-```https://localhost/LachlanBarclayNet/sitemap.xml```
+[https://localhost/LachlanBarclayNet/sitemap.xml](https://localhost/LachlanBarclayNet/sitemap.xml)
 
 You'll probably get this error:
 
@@ -89,10 +89,5 @@ Could not load file or assembly 'System.Configuration.ConfigurationManager, Vers
 You'll need to add the `System.Configuration.ConfigurationManager` nuget package to the **full-framework** project. Do this and run it again and it should work.
 
 This is great progress and demonstrates how to start using your new dotnet standard entity classes . Let's move onto step 3 and move all of our DAO logic into the standard project.
-
-
-
-
-
 
 
