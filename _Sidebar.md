@@ -4,3 +4,4 @@ Table of Contents
 2. [[Using the EFCore entities|Using the EFCore entities]]
 3. [[Moving the DAOs|Moving the DAOs]]
 4. [[Moving to Dotnet core|Moving to Dotnet core]]
+5. [[Bundling, minifying and HtmlHelpers|Bundling, minifying and HtmlHelpers]]
