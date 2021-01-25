@@ -1,4 +1,4 @@
-Checkout the **web** branch.
+Checkout the `web` branch.
 
 Have a look at the SitemapController. As you can see, this page generates a google-friendly sitemap. Try viewing the sitemap yourself by opening this URL:
 
