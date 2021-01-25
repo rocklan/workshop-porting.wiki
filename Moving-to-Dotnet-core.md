@@ -111,7 +111,7 @@ You can either delete the `OutputCache` attribute from the controller and move t
   public void ConfigureServices(IServiceCollection services)
   {
     services.AddResponseCaching();
-    services.AddControllersWithViews();
+    services.AddControllersWithViews().AddRazorRuntimeCompilation();
   }
 ```
 
@@ -131,6 +131,7 @@ And that's it! Your code should now compile and run, give it a shot and open the
 
 [http://localhost/lachlanbarclaynetcore/sitemap.xml](http://localhost/lachlanbarclaynetcore/sitemap.xml)
 
+You might be wondering what the `AddRazorRuntimeCompilation()` line does. This enables us to modify the **.cshtml** files without having to re-compile. 
 
 ### Configuration
 
