@@ -254,3 +254,9 @@ Open the `Home/Index.cshtml` file and add the following line:
 
 Compile and run the application and you should see a list of posts on the home page. 
 
+## Replacing the master layout page
+
+Now that we have our HtmlHelpers moved, let's replace the main template page. Copy contents of the `Views/Shared/_Layout.cshtml` page from the framework app and into the dotnetcore app. Update the bundling code with what we did before (see above). Hit refresh, and you should have the main template loading! 
+
+
+Copy and paste 
