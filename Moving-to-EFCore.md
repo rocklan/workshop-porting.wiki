@@ -5,33 +5,31 @@ Start by opening up the `workshop-porting` repository and opening the `master` b
 
 ### Creating the EntityFrameworkCore project
 
-- create the new Dot Net Standard Project, name it LachlanBarclayNetDb:
+Create the new Dot Net Standard Project, name it LachlanBarclayNetDb:
 
 ```PowerShell
 dotnet new classlib --name LachlanBarclayNetDb
 ```
 
-- add microsoft.entityframeworkcore.sqlserver nuget package: (v 3.1.x )
+Add microsoft.entityframeworkcore.sqlserver nuget package: (v 3.1.x )
 
 ```PowerShell
 dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 3.1.11
 ```		
 
-- reverse engineer your DB context using the [scaffolding tool](https://docs.microsoft.com/en-us/ef/core/managing-schemas/scaffolding?tabs=dotnet-core-cli), by running the following command:
+Reverse engineer your DB context using the [scaffolding tool](https://docs.microsoft.com/en-us/ef/core/managing-schemas/scaffolding?tabs=dotnet-core-cli), by running the following command:
 
 ```PowerShell
 dotnet ef dbcontext scaffold "data source=localhost;initial catalog=lachlanbarclaynet2;user id=lachlanbarclaynetuser;password=lachlanbarclaynetpassword;MultipleActiveResultSets=True;App=LbNet" Microsoft.EntityFrameworkCore.SqlServer --context-dir db/context --output-dir db/entity --data-annotations
 ```
 
-Uh oh. The project needs to be a Core project, not a standard project! (Sigh). So:
-
-- create new aspnetcore 3.1 project:
+Uh oh. The project needs to be a Core project, not a standard project! (Sigh). So, create a new aspnetcore 3.1 project:
 
 ```PowerShell
 dotnet new console --name dummy
 ```
 
-- add the necessary nuget packages:
+Add the necessary nuget packages:
 
 ```PowerShell
 cd dummy
@@ -39,7 +37,7 @@ dotnet add package Microsoft.EntityFrameworkCore.Design --version 3.1.6
 dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 3.1.11
 ```		
 		
-- Run the scaffolding command:
+Run the scaffolding command:
 
 ```PowerShell
 dotnet ef dbcontext scaffold "data source=localhost;initial catalog=lachlanbarclaynet2;user id=lachlanbarclaynetuser;password=lachlanbarclaynetpassword;MultipleActiveResultSets=True;App=LbNet" Microsoft.EntityFrameworkCore.SqlServer --context-dir db/context --output-dir db/entity --data-annotations
@@ -51,15 +49,15 @@ Now copy these into your standard project, fix the namespaces and delete the dum
 
 ### Using EntityFrameworkCore 
 
-- Add a project reference to the **LachlanBarclayNetDb** project
+Add a project reference to the **LachlanBarclayNetDb** project
 
-- Add the **microsoft.entityframeworkcore.sqlserver** nuget package to the LachlanBarclayNet project. (In theory you don't need to do this but you do, it doesn't resolve the runtime DLLs properly)
+Add the **microsoft.entityframeworkcore.sqlserver** nuget package to the LachlanBarclayNet project. (In theory you don't need to do this but you do, it doesn't resolve the runtime DLLs properly)
 
 ```PowerShell
 dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 3.1.11
 ```		
 
-- Add the following code to the lachlanbarclaynet2Context class:
+Add the following code to the lachlanbarclaynet2Context class:
 
 ```c#
 public lachlanbarclaynet2Context(string connectionString) : base(GetOptions(connectionString))
@@ -114,8 +112,7 @@ public List<Post> PostSearch(DateTime searchFromDate, string category, int limit
         }
 ```
 
-
-### Run the app!
+### Running the app
 
 If you get this error:
 
