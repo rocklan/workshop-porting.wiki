@@ -1,10 +1,8 @@
 Checkout the `web` branch.
 
-Have a look at the SitemapController. As you can see, this page generates a google-friendly sitemap. Try viewing the sitemap yourself by opening this URL:
+Have a look at the file `SitemapController.cs` in the framework project. As you can see, this page generates a google-friendly sitemap. Try viewing the sitemap yourself by opening this URL:
 
-```
 [http://localhost/lachlanbarclaynet/sitemap.xml](http://localhost/lachlanbarclaynet/sitemap.xml)
-```
 
 We are going to move this logic into a new dotnet core project.
 
@@ -56,9 +54,7 @@ Now hit F5 and make sure your application runs under IIS ok.
 
 ## Moving the Sitemap Controller
 
-* Copy the **SitemapController.cs** class into the core project
-
-You should notice that there are a few changes needed to get your controller working in dotnetcore. We need to make two changes:
+Now for the fun part! Copy the **SitemapController.cs** class into the core project. You should notice that there are a few changes needed to get your controller working in dotnet core. We need to make two changes:
 
 Change **using System.Web.Mvc;** to:
 
@@ -66,22 +62,22 @@ Change **using System.Web.Mvc;** to:
 using Microsoft.AspNetCore.Mvc;
 ```
 
-Change the **OutputCache** attribute to: 
+Plus we need to change the **OutputCache** attribute to: 
 
 ```c#
 [ResponseCache(Duration = 3600, VaryByQueryKeys = new[] { "none" })]
 ```
 
-The code should compile now. 
+The code should compile now. However we have a few runtime issues to take care of. 
 
-Now copy across the `Views/Sitemap` folder as well. You will need to change two settings for the `Sitemap\Index.cshtml` file too. Right click on the file and choose "Properties", and change:
+We need to copy across the `Views/Sitemap` folder as well, so go ahead and do that. You will need to change two settings for the `Sitemap\Index.cshtml` file too. Right click on the file and choose "Properties", and change:
 
 * **Build Action** to **Content**
 * **Custom Tool** to an empty string (instead of **RazorGenerator**)
 
-### Configuration
+### Database connection and Configuration
 
-We also need to add our connection string. Add a new file named `app.config` to the **root** of the dotnet core project, by doing this:
+We also need to add our DB connection string. Add a new file named `app.config` to the **root** of the dotnet core project, by doing this:
 
 * Right click on the project **lachlanbarclaynetcore**
 * Choose "Add New Item"
