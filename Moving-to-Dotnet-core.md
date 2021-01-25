@@ -146,21 +146,11 @@ We can now setup a reverse proxy from the dotnet framework project and delete th
 
 We are going to setup a reverse proxy so that requests to the **Sitemap.xml** URL uses the dotnet-core code behind the scenes. There are many different ways to do this, but for this example we will use IIS. 
  
-Then open your **web.config** file and add the following section:
+Then open your **web.config** file in the framework project and add the following section:
 
 ```
   <system.webServer>
     ...
-    <handlers>
-      <remove name="ExtensionlessUrlHandler-Integrated-4.0" />
-      <remove name="OPTIONSVerbHandler" />
-      <remove name="TRACEVerbHandler" />
-      <add name="ExtensionlessUrlHandler-Integrated-4.0" 
-           path="*." 
-           verb="*" 
-           type="System.Web.Handlers.TransferRequestHandler" 
-           preCondition="integratedMode,runtimeVersionv4.0" />
-    </handlers>
     <rewrite>
       <rules>
         <rule name="ReverseProxyInboundRule1" stopProcessing="true">
@@ -169,12 +159,11 @@ Then open your **web.config** file and add the following section:
         </rule>
       </rules>
     </rewrite>
-  </handlers>
+    ...
+  </system.webServer>
 ```
 
-This will redirect all requests to the framework application to the core application. You can now open this URL:
-
-Compile and run the project and visit the Url:
+This will redirect all requests to the framework application to the core application. Compile and run the project and visit the Url:
 
 [http://localhost/lachlanbarclaynet/sitemap.xml](http://localhost/lachlanbarclaynet/sitemap.xml)
 
