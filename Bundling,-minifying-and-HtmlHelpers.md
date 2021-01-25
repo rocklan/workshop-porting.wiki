@@ -215,25 +215,25 @@ string resolvedUrl = AppBaseUrl + "/" + post.FriendlyUrl;
 We also need to change our usage of the **MemoryCache** object. Change the function to this:
 
 ```c#
- private static HtmlString GetHtmlForPostsCached(IHtmlHelper htmlHelper, int PostTypeID)
-        {
-            string key = $"SideBar.{PostTypeID}";
+private static HtmlString GetHtmlForPostsCached(IHtmlHelper htmlHelper, int PostTypeID)
+{
+    string key = $"SideBar.{PostTypeID}";
 
-            var myCache = new MemoryCache(new MemoryCacheOptions());
+    var myCache = new MemoryCache(new MemoryCacheOptions());
 
-            return myCache.GetOrCreate(key, entry =>
-            {
-                entry.SlidingExpiration = TimeSpan.FromSeconds(3);
+    return myCache.GetOrCreate(key, entry =>
+    {
+        entry.SlidingExpiration = TimeSpan.FromSeconds(3);
 
-                PostDAO postDao = new PostDAO();
+        PostDAO postDao = new PostDAO();
 
-                var sidebarPosts = postDao.GetPostsForSideBar(PostTypeID);
+        var sidebarPosts = postDao.GetPostsForSideBar(PostTypeID);
 
-                string rawHtml = GetHtmlForPosts(htmlHelper, sidebarPosts);
+        string rawHtml = GetHtmlForPosts(htmlHelper, sidebarPosts);
 
-                return new HtmlString(rawHtml);
-            });
-        }
+        return new HtmlString(rawHtml);
+    });
+}
 ```
 
 As you can see, the usage of the MemoryCache object is quite different in dotnet core. Using the `GetOrCreate` method is simpler, easier to read and thread-safe.
@@ -258,5 +258,3 @@ Compile and run the application and you should see a list of posts on the home p
 
 Now that we have our HtmlHelpers moved, let's replace the main template page. Copy contents of the `Views/Shared/_Layout.cshtml` page from the framework app and into the dotnetcore app. Update the bundling code with what we did before (see above). Hit refresh, and you should have the main template loading! 
 
-
-Copy and paste 
