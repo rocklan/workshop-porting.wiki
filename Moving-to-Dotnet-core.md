@@ -1,10 +1,32 @@
+Checkout the **web** branch.
+
+Have a look at the SitemapController. As you can see, this page generates a google-friendly sitemap. Try viewing the sitemap yourself by opening this URL:
+
+```
+[http://localhost/lachlanbarclaynet/sitemap.xml](http://localhost/lachlanbarclaynet/sitemap.xml)
+```
+
+We are going to move this logic into a new dotnet core project.
+
+
+## Create the dotnet core project
+
 Right click on the solution and choose "Add new project". 
 
-Choose "ASP.NET Core Web Application" and name it LachlanBarclayNetCore. 
+Choose "ASP.NET Core Web Application" and name it **LachlanBarclayNetCore**. 
 
-Select "Web Application (Model-View-Controller)" and disable "Configure for HTTPS" and create the project.
+Select "Web Application (Model-View-Controller)", and choose the following options:
 
-Edit the **launchSettings.json** file (underneath Properties) and add the following item:
+* disable the "Configure for HTTPS" 
+* enable the "Enable Razor runtime compilation"
+
+then create the project. Right click the project and choose "Set as startup project". 
+
+Now compile and run and make sure you get the default splash page. 
+
+## Using IIS
+
+We wish to run this application inside IIS, so let's edit the **properties\launchSettings.json** file and add the following items:
 
 ```
 "iisSettings": {
@@ -28,28 +50,93 @@ Edit the **launchSettings.json** file (underneath Properties) and add the follow
 }
 ```
 
-Add a new file named app.config with the following contents:
+Next to the "Run" icon in the toolbar (it looks like a green arrow), select "IIS" from the dropdown.
 
-```
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
+Now hit F5 and make sure your application runs under IIS ok. 
 
-  <connectionStrings configSource="connectionstrings.config">
-  </connectionStrings>
-
-</configuration>
-```
-
-copy across the **connectionstrings.config** file into the core project. 
-
-Add a reference to the **LachlanBarclayNetDb** project.
-
-Open the **SitemapController.cs** file and have a look. As you can see, this controller generates an XML sitemap file which is google friendly. We are going to move this file into the asp net core project.
-
-## Moving the Controller
+## Moving the Sitemap Controller
 
 * Copy the **SitemapController.cs** class into the core project
-* Copy the **View/Sitemap/index.cshtml** file into the core project
+
+You should notice that there are a few changes needed to get your controller working in dotnetcore. We need to make two changes:
+
+Change **using System.Web.Mvc;** to:
+
+```c#
+using Microsoft.AspNetCore.Mvc;
+```
+
+Change the **OutputCache** attribute to: 
+
+```c#
+[ResponseCache(Duration = 3600, VaryByQueryKeys = new[] { "none" })]
+```
+
+The code should compile now. 
+
+Now copy across the `Views/Sitemap` folder as well. You will need to change two settings for the `Sitemap\Index.cshtml` file too. Right click on the file and choose "Properties", and change:
+
+* **Build Action** to **Content**
+* **Custom Tool** to an empty string (instead of **RazorGenerator**)
+
+### Configuration
+
+We also need to add our connection string. Add a new file named `app.config` to the **root** of the dotnet core project, by doing this:
+
+* Right click on the project **lachlanbarclaynetcore**
+* Choose "Add New Item"
+* Select "Web Configuration File"
+* Give it the name `app.config` (**Not web.config!!**)
+
+add the following contents:
+
+```xml
+  <?xml version="1.0" encoding="utf-8"?>
+  <configuration>
+
+    <connectionStrings configSource="connectionstrings.config">
+    </connectionStrings>
+
+  </configuration>
+```
+
+Now copy across the `connectionstrings.config` file from the framework project to your code project. (Alternative you could setup a post-build task to copy the file from the framework project to the core project). Compile the code and make sure that this file:
+
+`lachlanbarclaynetcore\bin\Debug\netcoreapp3.1\lachlanbarclaynetcore.dll.config`
+
+has the contents from your `app.config` file. 
+
+
+### Response caching
+
+You can either delete the `OutputCache` attribute from the controller and move to the next section or add response caching to your project. To use response caching, we need to tell dotnet core that we need it enabled. In `Startup.ConfigureServices`, add the Response Caching Middleware to the service collection:
+
+```c#
+  public void ConfigureServices(IServiceCollection services)
+  {
+    services.AddResponseCaching();
+    services.AddControllersWithViews();
+  }
+```
+
+plus you will also need to enable it:
+
+```c#
+  public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+  {
+     ...
+     app.UseRouting();
+     app.UseResponseCaching();
+     ...
+  }
+```
+
+And that's it! Your code should now compile and run, give it a shot and open the sitemap xml:
+
+[http://localhost/lachlanbarclaynetcore/sitemap.xml](http://localhost/lachlanbarclaynetcore/sitemap.xml)
+
+
+### Configuration
 
 Run the project and visit the Url:
 
