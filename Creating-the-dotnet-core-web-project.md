@@ -61,6 +61,8 @@ We can now setup a reverse proxy from the dotnet framework project and delete th
 
 ## Setting up the reverse proxy
 
+We are going to setup a reverse proxy so that requests to the **Sitemap.xml** URL uses the dotnet-core code behind the scenes. There are many different ways to do this, but for this example we will use IIS. 
+ 
 First, delete the **SitemapController.cs** file, and also the **View/Sitemap** folder. 
 
 Then open your **web.config** file and add the following section:
