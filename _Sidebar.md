@@ -6,3 +6,4 @@ Table of Contents
 4. [[Moving to Dotnet core|Moving to Dotnet core]]
 5. [[Bundling, minifying and HtmlHelpers|Bundling, minifying and HtmlHelpers]]
 6. [[Forms, Antiforgery Tokens and Error Handling|Forms, Antiforgery Tokens and Error Handling]]
+7. [[Dependency Injection, AppSettings and Unit Tests|Dependency Injection, AppSettings and Unit Tests]]
