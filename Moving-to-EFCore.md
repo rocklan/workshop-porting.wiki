@@ -17,6 +17,17 @@ Add microsoft.entityframeworkcore.sqlserver nuget package: (v 3.1.x )
 dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 3.1.11
 ```		
 
+Install the Entity Framework Core tools:
+
+```PowerShell
+dotnet tool install --global dotnet-ef
+```
+
+Update to the latest version:
+```PowerShell
+dotnet tool update --global dotnet-ef
+```
+
 Reverse engineer your DB context using the [scaffolding tool](https://docs.microsoft.com/en-us/ef/core/managing-schemas/scaffolding?tabs=dotnet-core-cli), by running the following command:
 
 ```PowerShell
@@ -51,7 +62,7 @@ Now copy these into your standard project, fix the namespaces and delete the dum
 
 Add a project reference to the **LachlanBarclayNetDb** project
 
-Add the **microsoft.entityframeworkcore.sqlserver** nuget package to the LachlanBarclayNet project. (In theory you don't need to do this but you do, it doesn't resolve the runtime DLLs properly)
+Add the **microsoft.entityframeworkcore.sqlserver** nuget package to the LachlanBarclayNet framework project. (Why? In theory you don't need to do this but you do, it doesn't resolve the runtime DLLs properly)
 
 ```PowerShell
 dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 3.1.11
@@ -94,33 +105,33 @@ add a **using System.Data.Entity;** line at the top, and modify the PostSearch()
 ```c#
 public List<Post> PostSearch(DateTime searchFromDate, string category, int limit)
 {
-            using (lachlanbarclaynet2Context context = new lachlanbarclaynet2Context(
-                ConfigurationManager.ConnectionStrings["LbNet"].ConnectionString))
-            {
-                return context
-                    .Post
-                    .Include(x => x.PostComment)
-                    .Where(x => x.Published.HasValue && x.Published.Value && 
-                                x.PostDate < searchFromDate && 
-                                (category == null || x.PostType.PostTypeName == category))
-                    .OrderByDescending(x => x.PostDate)
-                    .Take(limit)
-                    .ToList()
-                    .Select(x => MapPost(x))
-                    .ToList();
-            }
-        }
+    using (lachlanbarclaynet2Context context = new lachlanbarclaynet2Context(
+            ConfigurationManager.ConnectionStrings["LbNet"].ConnectionString))
+    {
+        return context
+            .Post
+            .Include(x => x.PostComment)
+            .Where(x => x.Published.HasValue && x.Published.Value && 
+                        x.PostDate < searchFromDate && 
+                        (category == null || x.PostType.PostTypeName == category))
+            .OrderByDescending(x => x.PostDate)
+            .Take(limit)
+            .ToList()
+            .Select(x => MapPost(x))
+            .ToList();
+    }
+}
 ```
 
 ### Running the app
 
-If you get this error:
+Try running the app. You'll get this error:
 
 ```
 The type 'System.Object' is defined in an assembly that is not referenced. You must add a reference to assembly 'netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51'.
 ```
 
-you need to add this to your web.config:
+so you need to add a refernnce to the netstandard dll in your web.config:
 
 ```xml
 <system.web>
@@ -129,6 +140,7 @@ you need to add this to your web.config:
       <add assembly="netstandard, Version=2.0.0.0, Culture=neutral, 
             PublicKeyToken=cc7b13ffcd2ddd51"/>
     </assemblies>
+  ...
 ```
 
 It should load this time! 
@@ -136,6 +148,8 @@ It should load this time!
 This is cool. You now have your full-framework application using the DotNetStandard Db project! This project can be referenced by the DotNetCore project. 
 
 Notice that we didn't have to modify any code outside of our **PostDAO** class. This is a very powerful technique that can be used to very slowly and incrementally move our code to dotnet core instead of having to re-write larger sections. 
+
+Once we have moved over **all** of the code to use EFCore we can then drop Entity Framework, and we have a bunch of code ready-to-use for our new Dotnet Core project.
 
 We are 10% of the way there!
 
