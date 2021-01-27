@@ -83,6 +83,16 @@ public IActionResult Error()
 
 To test the exception handling, we need to run the application in production mode, and attach the debugger. In order to do this, we need to change the environment variable **ASPNETCORE_ENVIRONMENT** to something other than **Development**. So right click on the lachlanbarclaynetcore project and choose **Properties**. Select the "Debug" tab and edit the "ASPNETCORE_ENVIRONMENT" environment variable to the value of "Production". (All this is doing is changing the value in **launchSettings.json**, which updates the environment variable value in the web.config file, which is generated at run time by visual studio). 
 
+To test our global error handler, let's break something. How about referencing a non-existant database table? Open up the `Contact.cs` file and change the table attribute value:
+
+```c#
+    [Table("InvalidName")]
+    public class Contact
+    {
+```
+
+This is telling EFCore to insert entries into the **dbo.InvalidName** table, which obviously doesn't exist.
+
 Now put a breakpoint at the Debug.WriteLine statement in your error handler, and hit F5 to compile and run and debug your application.
 
 You should notice that your exception has been caught, and logged to the Output window. Except if you look carefully... it has been logged twice!
@@ -104,3 +114,11 @@ public static IHostBuilder CreateHostBuilder(string[] args) =>
 ```
 
 At some stage you'll have to read up on [Logging in asp.net core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-3.1). 
+
+Now remember change back the `Contact.cs` table name:
+
+```c#
+    [Table("Contact")]
+    public class Contact
+    {
+```
