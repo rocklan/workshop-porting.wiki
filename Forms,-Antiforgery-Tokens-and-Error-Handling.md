@@ -86,9 +86,9 @@ To test the exception handling, we need to run the application in production mod
 To test our global error handler, let's break something. How about referencing a non-existant database table? Open up the `Contact.cs` file and change the table attribute value:
 
 ```c#
-    [Table("InvalidName")]
-    public class Contact
-    {
+[Table("InvalidName")]
+public class Contact
+{
 ```
 
 This is telling EFCore to insert entries into the **dbo.InvalidName** table, which obviously doesn't exist.
@@ -102,10 +102,10 @@ This is because by default the `UseExceptionHandler` call logs uncaught exceptio
 ```c#
 public static IHostBuilder CreateHostBuilder(string[] args) =>
     Host.CreateDefaultBuilder(args)
-            .ConfigureLogging(logging =>
-            {
-                logging.ClearProviders();
-            })
+        .ConfigureLogging(logging =>
+        {
+            logging.ClearProviders();
+        })
         .ConfigureWebHostDefaults(webBuilder =>
         {
             webBuilder.UseStartup<Startup>();
