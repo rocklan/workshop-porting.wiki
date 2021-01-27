@@ -5,3 +5,4 @@ Table of Contents
 3. [[Moving the DAOs|Moving the DAOs]]
 4. [[Moving to Dotnet core|Moving to Dotnet core]]
 5. [[Bundling, minifying and HtmlHelpers|Bundling, minifying and HtmlHelpers]]
+6. [[Forms, Antiforgery Tokens and Error Handling|Forms, Antiforgery Tokens and Error Handling]]
