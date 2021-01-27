@@ -108,3 +108,72 @@ This is the preferred method over using the `ConfigurationManager` class. You ca
 
 ## Unit Tests
 
+Right click on the solution and choose "Add new project" and select the "NUnit Test Project (.NET Core)". Name the project `lachlanbarclaynetcore.tests`. 
+
+Add a nuget package named `Moq`. Now let's start porting our unit test across.
+
+First, open the `HomeControllerTests` class and copy and paste the contents into our new `UnitTest1.cs` file. 
+
+It should compile, except for the following line:
+
+```c#
+var homeController = new HomeController(mockDAO.Object);
+```
+
+what's the issue here? Well, we have added two more dependencies to the `HomeController`. Let's Mock and add them:
+
+```c#
+var mockLogger = new Mock<ILogger<HomeController>>();
+var appSettings = new AppSettings { NumberOfPostsOnHomeScreen = 2 };
+var homeController = new HomeController(mockLogger.Object, mockDAO.Object, appSettings);
+```
+
+Rename the `View_Post_Should_Contain_PostText` unit test to `Core_View_Post_Should_Contain_PostText` just so that we can distinguish it between the framework unit test.
+
+Now open the Test Explorer and try to run the test. It will throw an error here:
+
+```c#
+if (!User.Identity.IsAuthenticated)
+```
+
+we can do a quick fix:
+
+```c#
+if (User == null || !User.Identity.IsAuthenticated)
+```
+
+which works ok. However in the future people might forget to add this check, or we might want to set the User.Identity object for one our tests. To fix this, we need to override the HttpContext, which is where the User object is populated from:
+
+```c#
+private HomeController GetTestableHomeController()
+{
+    ...
+
+    var user = new ClaimsPrincipal(new ClaimsIdentity(new Claim[]
+    {
+        new Claim(ClaimTypes.Name, "john smith"),
+        new Claim(ClaimTypes.NameIdentifier, "1")
+    }, "mock"));
+
+    homeController.ControllerContext = new ControllerContext()
+    {
+        HttpContext = new DefaultHttpContext() { User = user }
+    };
+
+    ...
+}
+```
+
+And voila, we have a populated User object!
+
+## Conclusion
+
+We have now migrated everything to dotnet core. We can delete the framework project and directly deploy the Core project to production, complete with unit tests :)
+
+
+
+
+
+
+
+
