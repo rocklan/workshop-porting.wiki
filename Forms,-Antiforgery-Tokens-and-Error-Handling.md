@@ -81,7 +81,7 @@ public IActionResult Error()
 }
 ```
 
-To test the exception handling, we need to run the application in production mode, and attach the debugger. In order to do this, we need to change the environment variable **ASPNETCORE_ENVIRONMENT** to something other than **Development**. So right click on the lachlanbarclaynetcore project and choose **Properties**. Select the "Debug" tab and edit the "ASPNETCORE_ENVIRONMENT" environment variable to the value of "Production". (All this is doing is updating the environment variable value in the web.config file, which is generated at compile time by visual studio). 
+To test the exception handling, we need to run the application in production mode, and attach the debugger. In order to do this, we need to change the environment variable **ASPNETCORE_ENVIRONMENT** to something other than **Development**. So right click on the lachlanbarclaynetcore project and choose **Properties**. Select the "Debug" tab and edit the "ASPNETCORE_ENVIRONMENT" environment variable to the value of "Production". (All this is doing is changing the value in **launchSettings.json**, which updates the environment variable value in the web.config file, which is generated at run time by visual studio). 
 
 Now put a breakpoint at the Debug.WriteLine statement in your error handler, and hit F5 to compile and run and debug your application.
 
