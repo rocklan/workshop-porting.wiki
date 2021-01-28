@@ -191,7 +191,7 @@ Then open your `_ViewImports.cshtml` file and change your includes to look like 
 
 This is much nicer. We only have to maintain the list of files in the bundle in one location. 
 
-In DotnetCore land, it seems like they are dropping support for HtmlHelpers, in favour of tag helpers. This is fine, except we need to port our existing dotnet framework helpers to dotnet core! Without re-writing them as tag helpers, it is definitely possible to port your HTML Helpers. Let's have a look at some of our existing helpers.
+In DotnetCore land, it seems like they are dropping support for HtmlHelpers, in favour of [tag helpers](https://docs.microsoft.com/en-us/aspnet/core/mvc/views/tag-helpers/intro?view=aspnetcore-3.1). This is fine, except we need to port our **existing** dotnet framework helpers to dotnet core! Without re-writing them as tag helpers, it is definitely possible to port your HTML Helpers. Let's have a look at some of our existing helpers.
 
 ## Moving the rest of the HTML Helpers
 
