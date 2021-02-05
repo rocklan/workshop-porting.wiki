@@ -69,4 +69,8 @@ public object SessionApiGet(string key)
 
 An alternative could be to lock it down via IP address, or via a HTTP Header (eg, X-API-Key) or go full-bore with oAuth2 :)
 
+## Calling it from dotnet core
+
+Now that we have a lovely little API for retrieving session data, let's call it from our dotnet core application.
+
 
