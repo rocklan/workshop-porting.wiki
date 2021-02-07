@@ -71,6 +71,47 @@ An alternative could be to lock it down via IP address, or via a HTTP Header (eg
 
 ## Calling it from dotnet core
 
-Now that we have a lovely little API for retrieving session data, let's call it from our dotnet core application.
+Now that we have a lovely little API for retrieving session data, let's call it from our dotnet core application. Add the following to your `Startup.cs`:
 
+```c#
+services.AddHttpClient("lachlanbarclaynet", c =>
+{
+    c.BaseAddress = new Uri("http://localhost/LachlanBarclayNet/");
+    c.DefaultRequestHeaders.Add("Accept", "application/json");
+    c.DefaultRequestHeaders.Add("User-Agent", "LachlanBarclayNetCore");
+});
+```
+
+Now open the `ContactController.cs` file and add the following constructor:
+
+```c#
+private readonly IHttpClientFactory _httpClientFactory;
+
+public ContactController(IHttpClientFactory httpClientFactory)
+{
+    _httpClientFactory = httpClientFactory;
+}
+```
+
+And let's call our API from dotnet core:
+
+```c#
+[Route("contact")]
+public async Task<ActionResult> Index()
+{
+    var httpClient = _httpClientFactory.CreateClient("lachlanbarclaynet");
+    var response = await httpClient.GetAsync("session/get?key=last-viewed");
+    response.EnsureSuccessStatusCode();
+    string sessiondatajson = await response.Content.ReadAsStringAsync();
+    ViewBag.lastviewed = Newtonsoft.Json.JsonConvert.DeserializeObject<SessionData>(sessiondatajson);
+
+    return View();
+}
+```
+
+
+
+## Sharing Authentication cookies for SSO
+
+Another problem that we might have is making sure that the user is still logged on when accessing the dotnet core application. One that that you need to be aware of is [Sharing auth cookies](https://docs.microsoft.com/en-us/aspnet/core/security/cookie-sharing?view=aspnetcore-3.1#share-authentication-cookies-without-aspnet-core-identity). It's a monster, but there's everything you need to know on getting the auth part setup.
 
