@@ -1,6 +1,4 @@
-As we continue to build our hybrid framework + core application, we might enter the situation where we need the user to remain logged on when accessing both parts of the application.
-
-This can be done by sharing the authentication cookie. This is a fiddly thing to set up, so let's have a look.
+As we continue to build our hybrid framework + core application, we might enter the situation where we need the user to remain logged on when accessing both parts of the application. This can be done by sharing the authentication cookie. 
 
 ## Checking the config
 
@@ -12,18 +10,11 @@ Now open this url:
 
 [http://localhost/lachlanbarclaynetcore/admin/login](http://localhost/lachlanbarclaynetcore/admin/login)
 
-and enter "john/john" to log in. You can then switch back to the framework application and see that your username is still displayed:
+and enter "john/john" to log in. You can then switch back to the framework application and see that your username is displayed in the title bar. If you log out of the core application you'll see that reflected in the framework app too.
 
-[http://localhost/lachlanbarclaynet](http://localhost/lachlanbarclaynet)
+To set this up it's documented in an article titled [share-authentication-cookies-without-aspnet-core-identity](https://docs.microsoft.com/en-us/aspnet/core/security/cookie-sharing?view=aspnetcore-3.1#share-authentication-cookies-without-aspnet-core-identity).
 
-If you log out of the core application you'll see that reflected in the framework app too.
-
-The setup for this is documented here:
-
-[https://docs.microsoft.com/en-us/aspnet/core/security/cookie-sharing?view=aspnetcore-3.1#share-authentication-cookies-without-aspnet-core-identity](https://docs.microsoft.com/en-us/aspnet/core/security/cookie-sharing?view=aspnetcore-3.1#share-authentication-cookies-without-aspnet-core-identity) 
-
-However we now have another problem. How to we ensure that session data is shared between the two completely separate apps?
-
+However we have another problem. How to we ensure that session data is shared between the two completely separate apps?
 
 ## Passing through the session cookie
 
@@ -86,7 +77,7 @@ You should be able to see your SessionData object as JSON. Notice that if you hi
 
 **Caution!!**
 
-This is a massive security hole. If you're storing any sensitive data like customer's email address in the session, then this means anyone will be able to access it! There are many ways to lock down this API, but for the moment let's just add some code so that it only be called by providing an api key:
+This is a security hole. If you're storing any sensitive data like customer's email address in the session, then this means anyone will be able to access it! There are many ways to lock down this API, but for the moment let's just add some code so that it only be called by providing an api key:
 
 ```c#
 [Route("session/get")]
@@ -141,7 +132,9 @@ private async Task<SessionData> GetSessionData(string key)
 }
 ```
 
-and call this function from the Index method:
+If you look carefully you can see that we are fetching the session cookie and passing it through. An alternative is to use dotnet core's [header propagation middleware](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-3.1#header-propagation-middleware) however I couldn't get it to work. 
+
+Now, call the `GetSessionData` function from the Index method:
 
 ```c#
 [Route("contact")]
