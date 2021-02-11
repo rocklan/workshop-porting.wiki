@@ -107,10 +107,12 @@ Now open the `ContactController.cs` file and add the following constructor:
 
 ```c#
 private readonly IHttpClientFactory _httpClientFactory;
+private readonly AppSettings _appSettings;
 
-public ContactController(IHttpClientFactory httpClientFactory)
+public ContactController(IHttpClientFactory httpClientFactory, AppSettings appSettings)
 {
     _httpClientFactory = httpClientFactory;
+    _appSettings = appSettings;
 }
 ```
 
