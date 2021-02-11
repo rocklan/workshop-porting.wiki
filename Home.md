@@ -1,12 +1,18 @@
 Welcome to the workshop-porting wiki!
 
-To get started you'll need the following:
+To get started you'll need the following installed:
 
-* Sql Server (express is fine) or LocalDB
-* Dotnet Core SDK 3.1
+* [Visual Studio](https://visualstudio.microsoft.com/downloads/) Professional or Community
+* Sql Server (express is fine) or LocalDB (can be installed as a feature inside visual studio)
 * [Dotnet Framework SDK 4.7.2](https://dotnet.microsoft.com/download/dotnet-framework/thank-you/net472-developer-pack-offline-installer)
-* Visual Studio Professional
+* [Dotnet Core SDK 3.1 Hosting Bundle](https://dotnet.microsoft.com/download/dotnet-core/3.1)
 * IIS and [ARR](https://www.iis.net/downloads/microsoft/application-request-routing)
+
+To install IIS you can run the following:
+
+```cmd
+dism /online /enable-feature /featurename:IIS-WebServerRole /featurename:IIS-WebServerManagementTools /featurename:IIS-ManagementConsole
+```
 
 Then clone this repository and compile. Run the DB scripts which are located here:
 
@@ -17,7 +23,7 @@ and create a new file name `connectionstrings.config` in the same folder as your
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <connectionStrings>
-    <add name="LbNet" connectionString="data source=localhost;initial catalog=lachlanbarclaynet;user id=lachlanbarclaynetuser;password=mypassword;MultipleActiveResultSets=True;App=LbNet" providerName="System.Data.SqlClient" />
+    <add name="LbNet" connectionString="data source=localhost;initial catalog=lachlanbarclaynet;user id=lachlanbarclaynetuser;password=lachlanbarclaynetpassword;MultipleActiveResultSets=True;App=LbNet" providerName="System.Data.SqlClient" />
 </connectionStrings>
 ```
 
