@@ -8,11 +8,20 @@ To get started you'll need the following installed:
 * [Dotnet Core SDK 3.1 Hosting Bundle](https://dotnet.microsoft.com/download/dotnet-core/3.1)
 * IIS and [ARR](https://www.iis.net/downloads/microsoft/application-request-routing)
 
-To install IIS you can run the following:
+To install IIS and IIS ASP.NET you can run the following command:
 
 ```cmd
-dism /online /enable-feature /featurename:IIS-WebServerRole /featurename:IIS-WebServerManagementTools /featurename:IIS-ManagementConsole
+dism /online /enable-feature /featurename:IIS-WebServerRole /featurename:IIS-WebServerManagementTools 
+dism /online /enable-feature /featurename:IIS-ManagementConsole /featurename:IIS-ASPNET45 /all
 ```
+
+IIS might ask you to allow overriding of handlers and modules, do you can run these two powershell commands:
+
+```ps
+Set-WebConfiguration //System.webServer/handlers -metadata overrideMode -value Allow -PSPath IIS:/
+Set-WebConfiguration //System.webServer/modules -metadata overrideMode -value Allow -PSPath IIS:/
+```
+
 
 Then clone this repository and compile. Run the DB scripts which are located here:
 
