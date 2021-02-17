@@ -2,13 +2,12 @@ In part one of this workshop, we are going to create a new dot net standard proj
 
 Start by opening up the `workshop-porting` repository and opening the `master` branch.
 
-
 ### Creating the EntityFrameworkCore project
 
 Create the new Dot Net Standard Project, name it LachlanBarclayNetDb:
 
 ```PowerShell
-dotnet new classlib --name LachlanBarclayNetDb
+dotnet new classlib --name LachlanBarclayNetDb --framework netstandard2.0
 ```
 
 Add microsoft.entityframeworkcore.sqlserver nuget package: (v 3.1.x )
@@ -37,7 +36,7 @@ dotnet ef dbcontext scaffold "data source=localhost;initial catalog=lachlanbarcl
 Uh oh. The project needs to be a Core project, not a standard project! (Sigh). So, create a new aspnetcore 3.1 project:
 
 ```PowerShell
-dotnet new console --name dummy
+dotnet new console --name dummy --framework netcoreapp3.1
 ```
 
 Add the necessary nuget packages:
@@ -51,12 +50,38 @@ dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 3.1.11
 Run the scaffolding command:
 
 ```PowerShell
-dotnet ef dbcontext scaffold "data source=localhost;initial catalog=lachlanbarclaynet2;user id=lachlanbarclaynetuser;password=lachlanbarclaynetpassword;MultipleActiveResultSets=True;App=LbNet" Microsoft.EntityFrameworkCore.SqlServer --context-dir db/context --output-dir db/entity --data-annotations
+dotnet ef dbcontext scaffold "data source=localhost;initial catalog=lachlanbarclaynet2;integrated security=true;MultipleActiveResultSets=True" Microsoft.EntityFrameworkCore.SqlServer --context-dir db/context --output-dir db/entity --data-annotations
 ```
 
-You should now see your EntityFrameworkCore context + entities. 
+You should now see your EntityFrameworkCore context + entities in the `db/context` and `db/entity` directories. 
 
-Now copy these into your standard project, fix the namespaces and delete the dummy project. 
+Now copy these files into your dotnetstandard project:
+
+```PowerShell
+move db ..\LachlanBarclayNetDb
+```
+
+and you can delete this dummy net core project:
+
+```PowerShell
+cd ..
+rmdir dummy /s
+```
+
+Now within visual studio, add the newly created project. Right click on the solution and choose `Add Existing Project` and then select the new `LachlanBarclayNetDb.csproj` file.
+
+The generated classes are in the `dummy` namespace (you can override the namespace used in the command line, but only for dotnet 5!). So let's do a search and replace and fix up the namespace. Go to `Edit -> Find and replace -> Replace In Files`.
+
+Enter:
+
+`dummy.db.[context|entity]` as the **find** text
+`LachlanBarclayNet.DAO.Standard` as the **Replace** text
+check "Use Regular Expressions"
+Look in -> Current Project
+File Types: *.cs 
+
+and hit "ok".
+
 
 ### Using EntityFrameworkCore 
 
